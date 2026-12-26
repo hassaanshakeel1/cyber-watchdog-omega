@@ -1,120 +1,43 @@
-🛡️ Cyber-Watchdog: Omega Protocol
+# Cyber-Watchdog: Omega Protocol
 
-Architect: Hassaan Shakeel
+A C++ command-line tool that compares a suspicious file with a baseline file and writes an HTML report.
 
-Engine Type: Advanced Static Security & Similarity Intelligence Framework
-Core Language: C++
+![Cyber-Watchdog report](watchdog-image.png)
 
-🚀 Overview
+## What it does
 
-Cyber-Watchdog: Omega Protocol is a high-performance C++ security engine engineered for deep forensic analysis and intelligent similarity detection.
+- **Static checks:** entropy of the file and of four equal parts, file type from the first bytes, a Windows program with a false extension, and names of Windows functions that malware often uses.
+- **Indicators:** finds IP addresses, URLs, e-mail addresses, and words that are typical for ransomware or virtual machine checks.
+- **Similarity:** Jaccard index of the words, and Levenshtein distance of a simple block signature.
+- **Report:** a score from 0 to 100 with its reasons, a chart and a hex dump of the first 512 bytes.
 
-It combines heuristic malware pattern recognition with word-level plagiarism analysis powered by the Jaccard Similarity Index, delivering precise and actionable insights.
-![CyberWatchdog Preview](watchdog-image.png)
-🖼️ System Preview
-<p align="center"> <img src="watchdog-image.png" alt="Cyber-Watchdog Preview" width="85%"> </p>
-🛠️ Key Features
-🔎 Heuristic Threat Detection
+The files are only read. They are never started.
 
-Proactively identifies:
+## Run it
 
-Ransomware indicators
+Needs a C++11 compiler. Tested with GCC 4.9 on Windows.
 
-Suspicious code signatures
+```bash
+git clone https://github.com/hassaanshakeel1/cyber-watchdog-omega.git
+cd cyber-watchdog-omega
+g++ -std=c++11 cyberwatchdog.cpp -o cyberwatchdog
+./cyberwatchdog
+```
 
-Malicious pattern anomalies
+Enter the path of the suspicious file, then the path of the baseline file. The report is `CyberWatchdog_Warfare.html`. It loads Chart.js, Vanilla-Tilt and fonts from the internet.
 
-Static analysis techniques help detect threats before execution.
+## Limits
 
-📊 Plagiarism Analysis Engine
+- The rules are simple heuristics. Harmless files can get a high score: a ZIP file has high entropy, and a text can contain the word "recovery".
+- The hash is DJB2. It shows a difference between two files, but it is not a cryptographic proof of integrity.
+- This is a learning project, not a replacement for antivirus software.
 
-Computes similarity scores using Jaccard Index
+## Authors
 
-Measures edit distance via Levenshtein Algorithm
+**Hassaan Shakeel**, BS Cyber Security, Air University, Multan Campus. [GitHub](https://github.com/hassaanshakeel1) | [LinkedIn](https://www.linkedin.com/in/hyehassaan)
 
-Detects code duplication and textual content theft
+**Ahmad Ali**, co-author of the code.
 
-Generates percentage-based similarity reports
+## Licence
 
-🌐 3D HTML Forensic Reporting
-
-Automatically generates a high-fidelity interactive report:
-
-CyberWatchdog_Warfare.html
-
-Features:
-
-Dynamic charts (Chart.js)
-
-Interactive 3D tilt effects (Vanilla-Tilt)
-
-Clean forensic dashboard layout
-
-Browser-compatible visualization
-
-📈 Entropy Depth Mapping
-
-Performs entropy segmentation across:
-
-Header
-
-Code
-
-Data
-
-Overlay
-
-Detects:
-
-Packed executables
-
-Encrypted payload zones
-
-Hidden or obfuscated content
-
-💻 Getting Started
-1️⃣ Compilation
-
-Use a C++ compiler such as G++:
-
-g++ CyberWatchdog.cpp -o CyberWatchdog
-
-2️⃣ Execution
-./CyberWatchdog
-
-
-Provide the requested file paths when prompted.
-
-3️⃣ Review Results
-
-After analysis completes, open:
-
-CyberWatchdog_Warfare.html
-
-
-The generated forensic dashboard will display complete analysis results.
-
-🔧 Technologies Used
-
-Language:
-C++
-
-Algorithms:
-
-Jaccard Similarity Index
-
-Levenshtein Distance
-
-DJB2 Hashing
-
-Visualization Stack:
-
-HTML5
-
-CSS3
-
-JavaScript
-
-Chart.js
-
-Vanilla-Tilt.js
+[MIT](LICENSE)
